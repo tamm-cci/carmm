@@ -7,7 +7,8 @@ def set_aims_command(hpc='falcon', basis_set='light', defaults=2010, nodes_per_i
     Parameters:
     hpc: String
         Name of the HPC facility where the jobs are being run
-        Options: 'falcon', 'falcon_rome', 'isambard', 'isambard3', 'archer2', 'young', 'young-ng', 'aws', 'custom'
+        Options: 'falcon', 'falcon_rome', 'isambard', 'isambard3', 'archer2', 
+                 'young', 'young-ng', 'aws', 'custom', cirrus'
         NOTE 1: 'custom' requires the environmental variable "CARMM_AIMS_ROOT_DIRECTORY"
         before running to allow logic of basis set selection, while maintaining
         free choice of basis set folders.
@@ -49,6 +50,7 @@ def set_aims_command(hpc='falcon', basis_set='light', defaults=2010, nodes_per_i
         "young-ng": "srun",
         "aws": "time srun --mpi=pmi2 --hint=nomultithread --distribution=block:block",
         "custom": ""
+        "cirrus": "time srun"
     }
 
     assert hpc in preamble, "Inappropriate HPC facility: " + hpc + "is not recognised."
@@ -67,6 +69,7 @@ def set_aims_command(hpc='falcon', basis_set='light', defaults=2010, nodes_per_i
         "young-ng": "/home/mmm0170/Software/fhi-aims/",
         "aws": "/shared/logsdail_group/sing/",
         "custom": custom_root_dir
+        "cirrus": "/epccfs/e05/e05-files-log/shared/software/fhi-aims/release/" + fhi_aims_version + "/",
     }
 
     # Necessary due to executable name differences for heterogeneous architectures (different hardware/software)
@@ -141,10 +144,11 @@ def _get_cpu_command(hpc, nodes_per_instance=None):
         "young-ng": { "cpus_per_node": 40, "cpu_command": "", },
         "archer2": { "cpus_per_node": 128, "cpu_command": "", },
         "aws": { "cpus_per_node": 72, "cpu_command": "",  }
+        "cirrus": { "cpus_per_node": 288, "cpu_command": "",  }
     }
     
     # This content adds capabilities relating to task-farming.
-    # Todo: Extend for Isambard/Young
+    # Todo: Extend for Isambard/Young/Cirrus
     if nodes_per_instance:
         # Falcon_Rome settings are old Hawk-AMD renamed (as these are the same nodes)
         hpc_settings["archer2"]["cpu_command_task_farming"] = f"--nodes={nodes_per_instance} --ntasks={int(hpc_settings['archer2']['cpus_per_node'] * nodes_per_instance)}"
