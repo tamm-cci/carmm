@@ -17,7 +17,8 @@ def test_run_aims():
         'archer2':    'srun --cpu-bind=cores --distribution=block:block --hint=nomultithread  /work/e05/e05-files-log/shared/software/fhi-aims/bin/aims.$VERSION.scalapack.mpi.x',
         'young':      'gerun  /home/mmm0170/Software/fhi-aims/bin/aims.$VERSION.scalapack.mpi.x',
         'young-ng':   'srun  /home/mmm0170/Software/fhi-aims/bin/aims.$VERSION.young-ng.scalapack.mpi.x',
-        'aws':        'time srun --mpi=pmi2 --hint=nomultithread --distribution=block:block  apptainer exec /shared/logsdail_group/sing/mkl_aims_2.sif bash /shared/logsdail_group/sing/sing_fhiaims_script.sh $@'
+        'aws':        'time srun --mpi=pmi2 --hint=nomultithread --distribution=block:block  apptainer exec /shared/logsdail_group/sing/mkl_aims_2.sif bash /shared/logsdail_group/sing/sing_fhiaims_script.sh $@',
+        'cirrus':     'time srun /epccfs/e05/e05-files-log/shared/software/fhi-aims/release/$VERSION/bin/aims.$VERSION.scalapack.mpi.x",
     }
 
     expected_paths_taskfarm = {
@@ -28,13 +29,14 @@ def test_run_aims():
         'archer2':   'srun --cpu-bind=cores --distribution=block:block --hint=nomultithread --nodes=1 --ntasks=128 /work/e05/e05-files-log/shared/software/fhi-aims/bin/aims.$VERSION.scalapack.mpi.x',
         'young':     '',
         'young-ng':  '',
-        'aws':       'time srun --mpi=pmi2 --hint=nomultithread --distribution=block:block --nodes=1 --ntasks=72 apptainer exec /shared/logsdail_group/sing/mkl_aims_2.sif bash /shared/logsdail_group/sing/sing_fhiaims_script.sh $@'
+        'aws':       'time srun --mpi=pmi2 --hint=nomultithread --distribution=block:block --nodes=1 --ntasks=72 apptainer exec /shared/logsdail_group/sing/mkl_aims_2.sif bash /shared/logsdail_group/sing/sing_fhiaims_script.sh $@',
+        'cirrus':    '',
     }
 
     # Dummy version number for testing purposes
     os.environ['VERSION'] = "$VERSION"
 
-    for hpc in ['falcon', 'falcon_rome', 'isambard', 'isambard3', 'archer2', 'young', 'young-ng', 'aws']:
+    for hpc in ['falcon', 'falcon_rome', 'isambard', 'isambard3', 'archer2', 'young', 'young-ng', 'aws', 'cirrus']:
         '''Assign the executable command based on HPC'''
         set_aims_command(hpc)
 
@@ -98,6 +100,5 @@ def test_run_aims():
         with test_get_aims_exception.assertRaises(KeyError):
             del os.environ['ASE_AIMS_COMMAND']
             get_aims_calculator(dimensions=0)
-
 
 test_run_aims()
