@@ -18,7 +18,7 @@ def test_run_aims():
         'young':      'gerun  /home/mmm0170/Software/fhi-aims/bin/aims.$VERSION.scalapack.mpi.x',
         'young-ng':   'srun  /home/mmm0170/Software/fhi-aims/bin/aims.$VERSION.young-ng.scalapack.mpi.x',
         'aws':        'time srun --mpi=pmi2 --hint=nomultithread --distribution=block:block  apptainer exec /shared/logsdail_group/sing/mkl_aims_2.sif bash /shared/logsdail_group/sing/sing_fhiaims_script.sh $@',
-        'cirrus':     'time srun /epccfs/e05/e05-files-log/shared/software/fhi-aims/release/$VERSION/bin/aims.$VERSION.scalapack.mpi.x',
+        'cirrus':     'time srun  /epccfs/e05/e05-files-log/shared/software/fhi-aims/release/$VERSION/bin/aims.$VERSION.scalapack.mpi.x',
     }
 
     expected_paths_taskfarm = {
