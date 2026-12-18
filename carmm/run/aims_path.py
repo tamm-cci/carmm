@@ -49,8 +49,8 @@ def set_aims_command(hpc='falcon', basis_set='light', defaults=2010, nodes_per_i
         "young": "gerun",
         "young-ng": "srun",
         "aws": "time srun --mpi=pmi2 --hint=nomultithread --distribution=block:block",
-        "custom": ""
-        "cirrus": "time srun"
+        "custom": "",
+        "cirrus": "time srun",
     }
 
     assert hpc in preamble, "Inappropriate HPC facility: " + hpc + "is not recognised."
@@ -68,7 +68,7 @@ def set_aims_command(hpc='falcon', basis_set='light', defaults=2010, nodes_per_i
         "young": "/home/mmm0170/Software/fhi-aims/",
         "young-ng": "/home/mmm0170/Software/fhi-aims/",
         "aws": "/shared/logsdail_group/sing/",
-        "custom": custom_root_dir
+        "custom": custom_root_dir,
         "cirrus": "/epccfs/e05/e05-files-log/shared/software/fhi-aims/release/" + fhi_aims_version + "/",
     }
 
@@ -143,8 +143,8 @@ def _get_cpu_command(hpc, nodes_per_instance=None):
         "young": { "cpus_per_node": 40, "cpu_command": "", },
         "young-ng": { "cpus_per_node": 40, "cpu_command": "", },
         "archer2": { "cpus_per_node": 128, "cpu_command": "", },
-        "aws": { "cpus_per_node": 72, "cpu_command": "",  }
-        "cirrus": { "cpus_per_node": 288, "cpu_command": "",  }
+        "aws": { "cpus_per_node": 72, "cpu_command": "",  },
+        "cirrus": { "cpus_per_node": 288, "cpu_command": "",  },
     }
     
     # This content adds capabilities relating to task-farming.
